@@ -175,6 +175,25 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit
 .toast{position:fixed;bottom:28px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;z-index:90;display:flex;gap:10px;align-items:center;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none}
 .toast.on{opacity:1;transform:none}.toast i{color:#6FD0A0}
 
+/* soft theme */
+:root{--pri:#94753F;--pri-h:#7F6333}
+.btn.pri,.sb.g{background:var(--pri);border-color:var(--pri);color:#fff}.btn.pri:hover{background:var(--pri-h);box-shadow:0 10px 24px -12px var(--pri)}.sb.g:hover{background:var(--pri-h);border-color:var(--pri-h)}
+.dg button.on{background:var(--pri)}
+.st:first-child{background:linear-gradient(135deg,#FFFDF8,#F5EDDC);border-color:#EADFC6;color:var(--ink);box-shadow:var(--sh)}
+.st:first-child>span{color:#7A6A4A}.st:first-child>span i{background:#fff;color:var(--pri)}.st:first-child small{color:var(--pri)}.st:first-child::after{color:var(--pri);opacity:.07}
+.sum{background:#FBF8F1;border:1px solid #EADFC6;color:var(--ink)}.sum div{color:#6B6F78}.sum div b{color:var(--ink)}.sum .r{border-color:#EADFC6;color:var(--ink)}.sum .r b{color:var(--pri)}.sum .r b.z{color:var(--ok)}
+.head{justify-content:space-between}.head .nb{min-height:0}
+.bar{display:flex;gap:10px;align-items:stretch;margin-bottom:16px}.bar .iw{flex:1;min-width:0}.bar .in{height:48px}
+.bar .tabs{flex:none;margin:0;height:48px;align-items:center}.tabs button.on{background:var(--gold-s);color:var(--pri);font-weight:700}
+.oc:not(.cu){gap:16px;padding:20px;border:1px solid var(--line)}.oc:not(.cu):hover{transform:none;border-color:#E3D8C0}
+.oh{align-items:center;flex-wrap:wrap}.who{display:flex;align-items:center;gap:12px;min-width:0}
+.av{width:44px;height:44px;flex:none;border-radius:14px;background:var(--gold-s);color:var(--pri);display:grid;place-items:center;font-size:19px;font-weight:800}
+.who h3{line-height:1.35}.who small{display:block;color:var(--mute);font-size:12px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tags .due,.tags .chip{height:32px;padding:0 13px;font-size:12.5px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);background:#FAFAFB;border:1px solid var(--line);border-radius:14px}
+.facts>div{padding:10px 16px;min-width:0}.facts>div+div{border-inline-start:1px solid var(--line)}.facts dt{font-size:11.5px;color:var(--mute)}.facts dd{margin:0;font-size:14px;font-weight:700}
+.oc .its{border:0;padding:0}.oc .of{border-top:1px solid var(--line)}.sb,.of .ib{height:40px}.of .ib{width:40px}
+@media(max-width:640px){.bar{flex-direction:column}.bar .iw{flex:none}.bar .tabs button{flex:1;padding:0 4px}.facts>div{padding:9px 10px}.facts dd{font-size:12.5px}}
 @media(max-width:640px){.stats{grid-template-columns:1fr 1fr;gap:10px}.st{padding:16px;gap:14px}.st:first-child{grid-column:1/-1}.st>span i{width:34px;height:34px}.head .nav button{padding:0 12px}.head .nb{flex:1;padding:0 12px}.head .nav button i{display:none}.top>div,.wrap{padding-inline:16px}.pill span{display:none}.pill{padding:0 11px}.g2{grid-template-columns:1fr}.oc{grid-template-columns:1fr}.side{flex-direction:row-reverse;justify-content:space-between;align-items:center}.sheet{max-width:none}.brand small{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @page{size:80mm auto;margin:0}
@@ -321,8 +340,9 @@ const due=o=>{if(o.delivered)return['تم التسليم'+(o.deliveredAt?' · '+
   return[d===7?'متبقي أسبوع':d===14?'متبقي أسبوعين':`متبقي ${d} ${d<11?'أيام':'يوم'}`,d<=3?'sn':'']};
 const remChip=r=>r?`<span class="chip warn"><i class="fa-solid fa-hourglass-half"></i>متبقي <span class="num">${N(r)}</span> ج.م</span>`:`<span class="chip ok"><i class="fa-solid fa-circle-check"></i>مسدد</span>`;
 function card(o,i=0){const c=calc(o),n=o.items.reduce((a,x)=>a+x.q,0),[dt,dc]=due(o);
-  return`<article class="oc" style="animation-delay:${Math.min(i,8)*40}ms"><div class="oh"><h3>${esc(o.name)}<small class="num">#${esc(o.no)}</small></h3>${remChip(c.rem)}</div>
-  <div class="meta">${dt?`<span class="due ${dc}"><i class="fa-solid ${o.delivered?'fa-circle-check':'fa-clock'}"></i>${dt}</span>`:''}<span><i class="fa-solid fa-truck-fast"></i>التسليم <span class="num">${fd(o.dlv)}</span></span><span><i class="fa-solid fa-box-open"></i><span class="num">${n}</span> قطعة</span>${o.phone?`<span><i class="fa-solid fa-phone"></i><span class="num">${esc(o.phone)}</span></span>`:''}</div>
+  return`<article class="oc" style="animation-delay:${Math.min(i,8)*40}ms"><div class="oh"><div class="who"><span class="av">${esc([...o.name.trim()][0]||'؟')}</span><div><h3>${esc(o.name)}</h3><small class="num">#${esc(o.no)}</small></div></div>
+  <div class="tags">${dt?`<span class="due ${dc}"><i class="fa-solid ${o.delivered?'fa-circle-check':'fa-clock'}"></i>${dt}</span>`:''}${remChip(c.rem)}</div></div>
+  <dl class="facts"><div><dt>موعد التسليم</dt><dd class="num">${fd(o.dlv)}</dd></div><div><dt>رقم الهاتف</dt><dd class="num">${esc(o.phone||'—')}</dd></div><div><dt>عدد القطع</dt><dd>${n}</dd></div></dl>
   <p class="its">${o.items.map(x=>`<span class="ic">${esc(x.n)}<em><i>×</i>${x.q}</em></span>`).join('')||'بدون أصناف'}</p>
   <div class="of"><div class="acts">${o.delivered?`<button class="sb" data-un="${o.id}"><i class="fa-solid fa-rotate-left"></i>إلغاء التسليم</button>`:`<button class="sb" data-dl="${o.id}"><i class="fa-solid fa-check-double"></i>تم التسليم</button>${c.rem?`<button class="sb g" data-st="${o.id}"><i class="fa-solid fa-hand-holding-dollar"></i>تسليم وتحصيل <span class="num">${N(c.rem)}</span></button>`:''}`}</div>
   <div class="acts">${o.phone?`<a class="ib wa" href="${wa(o.phone)}" target="_blank" rel="noopener" title="واتساب"><i class="fa-brands fa-whatsapp"></i></a>`:''}<button class="ib" data-rc="${o.id}" title="ريسيت"><i class="fa-solid fa-receipt"></i></button><button class="ib" data-ed="${o.id}" title="تعديل"><i class="fa-solid fa-pen"></i></button></div></div></article>`}
