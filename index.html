@@ -185,16 +185,16 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit
 .head{justify-content:space-between}.head .nb{min-height:0}
 .bar{display:flex;gap:10px;align-items:stretch;margin-bottom:16px}.bar .iw{flex:1;min-width:0}.bar .in{height:48px}
 .bar .tabs{flex:none;margin:0;height:48px;align-items:center}.tabs button.on{background:var(--gold-s);color:var(--pri);font-weight:700}
-.oc:not(.cu){gap:16px;padding:20px;border:1px solid var(--line)}.oc:not(.cu):hover{transform:none;border-color:#E3D8C0}
+.oc:not(.cu){gap:12px;padding:20px;border:1px solid var(--line)}.oc:not(.cu):hover{transform:none;border-color:#E3D8C0}
 .oh{align-items:center;flex-wrap:wrap}.who{display:flex;align-items:center;gap:12px;min-width:0}
 .av{width:44px;height:44px;flex:none;border-radius:14px;background:var(--gold-s);color:var(--pri);display:grid;place-items:center;font-size:19px;font-weight:800}
 .who h3{line-height:1.35}.who small{display:block;color:var(--mute);font-size:12px}
 .tags{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tags .due,.tags .chip{height:32px;padding:0 13px;font-size:12.5px}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);background:#FAFAFB;border:1px solid var(--line);border-radius:14px}
-.facts>div{padding:10px 16px;min-width:0}.facts>div+div{border-inline-start:1px solid var(--line)}.facts dt{font-size:11.5px;color:var(--mute)}.facts dd{margin:0;font-size:14px;font-weight:700}
 .oc .its{border:0;padding:0}.oc .of{border-top:1px solid var(--line)}.sb,.of .ib{height:40px}.of .ib{width:40px}
-@media(max-width:640px){.bar{flex-direction:column}.bar .iw{flex:none}.bar .tabs button{flex:1;padding:0 4px}.facts>div{padding:9px 10px}.facts dd{font-size:12.5px}}
-@media(max-width:640px){.stats{grid-template-columns:1fr 1fr;gap:10px}.st{padding:16px;gap:14px}.st:first-child{grid-column:1/-1}.st>span i{width:34px;height:34px}.head .nav button{padding:0 12px}.head .nb{flex:1;padding:0 12px}.head .nav button i{display:none}.top>div,.wrap{padding-inline:16px}.pill span{display:none}.pill{padding:0 11px}.g2{grid-template-columns:1fr}.oc{grid-template-columns:1fr}.side{flex-direction:row-reverse;justify-content:space-between;align-items:center}.sheet{max-width:none}.brand small{display:none}}
+.oc .its{gap:6px}.its .ic{min-height:28px;gap:7px;padding:2px;padding-inline-start:9px;border-radius:8px;font-size:12.5px}.its .ic em{min-width:28px;height:22px;padding:0 5px;border-radius:6px;font-size:12px}.its .ic em i{font-size:11px}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.st:first-child b{font-size:36px}.head .nb{order:-1}
+@media(max-width:640px){.bar{flex-direction:column}.bar .iw{flex:none}.bar .tabs button{flex:1;padding:0 4px}}
+@media(max-width:640px){.stats{gap:8px}.st{padding:12px 10px;gap:10px;border-radius:16px}.st>span{flex-direction:column;align-items:flex-start;gap:8px;font-size:11.5px}.st>span i{width:32px;height:32px}.st b,.st:first-child b{font-size:22px;flex-wrap:wrap;gap:4px}.st b small{font-size:11px}.head .nav button{padding:0 12px}.head .nb{flex:1;padding:0 12px}.head .nav button i{display:none}.top>div,.wrap{padding-inline:16px}.pill span{display:none}.pill{padding:0 11px}.g2{grid-template-columns:1fr}.oc{grid-template-columns:1fr}.side{flex-direction:row-reverse;justify-content:space-between;align-items:center}.sheet{max-width:none}.brand small{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @page{size:80mm auto;margin:0}
 @media print{html,body{background:#fff}body>*:not(#rcov),.rca,.rc::after{display:none!important}#rcov,#rcov .rcb,#rcov .rcs{position:static;display:block;height:auto;overflow:visible;padding:0;background:none;backdrop-filter:none;transform:none;transition:none}#rcov .rc{width:80mm;margin:0;box-shadow:none;animation:none;padding:5mm}.rc *{color:#000!important}.rc td{border-color:#000;border-bottom-width:.5px}}
@@ -342,7 +342,7 @@ const remChip=r=>r?`<span class="chip warn"><i class="fa-solid fa-hourglass-half
 function card(o,i=0){const c=calc(o),n=o.items.reduce((a,x)=>a+x.q,0),[dt,dc]=due(o);
   return`<article class="oc" style="animation-delay:${Math.min(i,8)*40}ms"><div class="oh"><div class="who"><span class="av">${esc([...o.name.trim()][0]||'؟')}</span><div><h3>${esc(o.name)}</h3><small class="num">#${esc(o.no)}</small></div></div>
   <div class="tags">${dt?`<span class="due ${dc}"><i class="fa-solid ${o.delivered?'fa-circle-check':'fa-clock'}"></i>${dt}</span>`:''}${remChip(c.rem)}</div></div>
-  <dl class="facts"><div><dt>موعد التسليم</dt><dd class="num">${fd(o.dlv)}</dd></div><div><dt>رقم الهاتف</dt><dd class="num">${esc(o.phone||'—')}</dd></div><div><dt>عدد القطع</dt><dd>${n}</dd></div></dl>
+  <div class="meta"><span><i class="fa-solid fa-truck-fast"></i>التسليم <span class="num">${fd(o.dlv)}</span></span><span><i class="fa-solid fa-box-open"></i><span class="num">${n}</span> قطعة</span>${o.phone?`<span><i class="fa-solid fa-phone"></i><span class="num">${esc(o.phone)}</span></span>`:''}</div>
   <p class="its">${o.items.map(x=>`<span class="ic">${esc(x.n)}<em><i>×</i>${x.q}</em></span>`).join('')||'بدون أصناف'}</p>
   <div class="of"><div class="acts">${o.delivered?`<button class="sb" data-un="${o.id}"><i class="fa-solid fa-rotate-left"></i>إلغاء التسليم</button>`:`<button class="sb" data-dl="${o.id}"><i class="fa-solid fa-check-double"></i>تم التسليم</button>${c.rem?`<button class="sb g" data-st="${o.id}"><i class="fa-solid fa-hand-holding-dollar"></i>تسليم وتحصيل <span class="num">${N(c.rem)}</span></button>`:''}`}</div>
   <div class="acts">${o.phone?`<a class="ib wa" href="${wa(o.phone)}" target="_blank" rel="noopener" title="واتساب"><i class="fa-brands fa-whatsapp"></i></a>`:''}<button class="ib" data-rc="${o.id}" title="ريسيت"><i class="fa-solid fa-receipt"></i></button><button class="ib" data-ed="${o.id}" title="تعديل"><i class="fa-solid fa-pen"></i></button></div></div></article>`}
