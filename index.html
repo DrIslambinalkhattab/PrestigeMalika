@@ -196,6 +196,11 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit
 @media(max-width:640px){.bar{flex-direction:column}.bar .iw{flex:none}.bar .tabs button{flex:1;padding:0 4px}}
 @media(max-width:640px){.stats{gap:8px}.st{padding:12px 10px;gap:10px;border-radius:16px}.st>span{flex-direction:column;align-items:flex-start;gap:8px;font-size:11.5px}.st>span i{width:32px;height:32px}.st b,.st:first-child b{font-size:22px;flex-wrap:wrap;gap:4px}.st b small{font-size:11px}.head .nav button{padding:0 12px}.head .nb{flex:1;padding:0 12px}.head .nav button i{display:none}.top>div,.wrap{padding-inline:16px}.pill span{display:none}.pill{padding:0 11px}.g2{grid-template-columns:1fr}.oc{grid-template-columns:1fr}.side{flex-direction:row-reverse;justify-content:space-between;align-items:center}.sheet{max-width:none}.brand small{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* change password */
+.pwc{display:flex;flex-direction:column;gap:14px;padding:24px;max-height:calc(100dvh - 32px);overflow:auto}
+.pwc>*{flex:none}.pwc .dh{margin:0 0 4px;gap:12px}.pwc h2{font-size:17px;font-weight:800;margin-inline-end:auto}.pwc .av{font-size:16px}
+.pwc .in{direction:ltr;text-align:center;letter-spacing:4px}
+.pwc .msg{margin:-4px 0;text-align:center}.pwc .btn{width:100%;height:48px;font-weight:700}.pwc .note{margin:0;text-align:center}
 @page{size:80mm auto;margin:0}
 @media print{html,body{background:#fff}body>*:not(#rcov),.rca,.rc::after{display:none!important}#rcov,#rcov .rcb,#rcov .rcs{position:static;display:block;height:auto;overflow:visible;padding:0;background:none;backdrop-filter:none;transform:none;transition:none}#rcov .rc{width:80mm;margin:0;box-shadow:none;animation:none;padding:5mm}.rc *{color:#000!important}.rc td{border-color:#000;border-bottom-width:.5px}}
 </style>
@@ -216,6 +221,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit
   <header class="top"><div>
     <div class="brand"><div class="crown"><i class="fa-solid fa-crown"></i></div><div><b>برستيج الملكة</b><small class="num">01097380870</small></div></div>
     <span class="pill ok" id="sync"><i class="fa-solid fa-cloud"></i><span>متزامن</span></span>
+    <button class="ib" id="pw" title="تغيير كلمة المرور" aria-label="تغيير كلمة المرور"><i class="fa-solid fa-key"></i></button>
     <button class="ib" id="out" title="تسجيل الخروج"><i class="fa-solid fa-right-from-bracket"></i></button>
   </div></header>
   <main class="wrap">
@@ -274,6 +280,17 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit
 </div></div>
 
 <div class="ov dpo" id="dpov"><div class="dpc" id="dpc"></div></div>
+<div class="ov dpo" id="pwov"><form class="dpc pwc" id="pwf">
+  <div class="dh"><span class="av"><i class="fa-solid fa-key"></i></span><h2>تغيير كلمة المرور</h2><button type="button" class="ib" data-close title="إغلاق"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="fld"><label for="p-cur">كلمة المرور الحالية</label><input class="in" id="p-cur" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••" required></div>
+  <div class="fld"><label for="p-new">كلمة المرور الجديدة</label><input class="in" id="p-new" type="password" inputmode="numeric" autocomplete="new-password" placeholder="••••" required></div>
+  <div class="fld"><label for="p-again">تأكيد كلمة المرور الجديدة</label><input class="in" id="p-again" type="password" inputmode="numeric" autocomplete="new-password" placeholder="••••" required></div>
+  <label class="sw"><input type="checkbox" id="p-show"><s></s>إظهار الأرقام</label>
+  <div class="msg" id="pwm" role="alert"></div>
+  <button class="btn pri" id="pwb"><i class="fa-solid fa-check"></i> حفظ كلمة المرور</button>
+  <div class="note">ستخرج الأجهزة الأخرى وتحتاج للدخول بالكلمة الجديدة.</div>
+</form></div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -285,6 +302,7 @@ const save=()=>{localStorage.setItem(K.o,JSON.stringify(orders));localStorage.se
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const N=v=>(+v||0).toLocaleString('en-US',{maximumFractionDigits:2});
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const dg=s=>s.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632);
 const fd=s=>s?s.split('-').reverse().join('/'):'—';
 const wa=p=>{let d=String(p).replace(/\D/g,'');d=d.startsWith('00')?d.slice(2):d.startsWith('0')?'20'+d.slice(1):d;return'https://wa.me/'+d};
 const calc=o=>{const t=+o.req||0;return{t,rem:Math.max(0,t-(+o.paid||0))}};
@@ -309,7 +327,7 @@ async function sync(){
     since=j.max;localStorage.setItem(K.s,JSON.stringify(since));save();render();
   }catch(e){}finally{busy=false;status()}
 }
-function needLogin(){authOk=false;busy=false;$('#app').classList.add('hidden');$('#login').classList.remove('hidden');$('#code').focus()}
+function needLogin(){authOk=false;busy=false;shut();$('#app').classList.add('hidden');$('#login').classList.remove('hidden');$('#code').focus()}
 function enter(){authOk=true;$('#login').classList.add('hidden');$('#app').classList.remove('hidden');render();status();sync()}
 async function boot(){
   if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
@@ -317,10 +335,27 @@ async function boot(){
   catch{Object.keys(orders).length?enter():needLogin()}
 }
 $('#lf').onsubmit=async e=>{e.preventDefault();const b=$('#lb');b.disabled=true;$('#lm').textContent='';
-  try{const r=await api('login',{method:'POST',body:JSON.stringify({code:$('#code').value})});
+  try{const r=await api('login',{method:'POST',body:JSON.stringify({code:dg($('#code').value)})});
     if(r.ok){$('#code').value='';enter()}else{$('.lc').classList.remove('err');void $('.lc').offsetWidth;$('.lc').classList.add('err');$('#lm').textContent=r.status===401?'الكود غير صحيح':'تعذر الاتصال بالخادم'}}
   catch{$('#lm').textContent='لا يوجد اتصال بالإنترنت'}b.disabled=false};
 $('#out').onclick=async()=>{try{await api('logout',{method:'POST'})}catch{}needLogin()};
+/* ---------- change password ---------- */
+const pwType=t=>$$('#pwf .in').forEach(i=>i.type=t);
+$('#pw').onclick=()=>{$('#pwf').reset();pwType('password');$('#pwm').textContent='';open_($('#pwov'));setTimeout(()=>$('#p-cur').focus(),300)};
+$('#p-show').onchange=e=>pwType(e.target.checked?'text':'password');
+$('#pwf').onsubmit=async e=>{e.preventDefault();
+  const [current,next,again]=$$('#pwf .in').map(i=>dg(i.value)),b=$('#pwb'),say=t=>$('#pwm').textContent=t;
+  if(!/^\d{4,12}$/.test(next))return say('الكلمة الجديدة من 4 إلى 12 رقم');
+  if(next!==again)return say('التأكيد غير مطابق للكلمة الجديدة');
+  b.disabled=true;say('');
+  while(busy)await new Promise(r=>setTimeout(r,100));
+  busy=true; // pause sync while the session cookie is replaced
+  try{const r=await api('password',{method:'POST',body:JSON.stringify({current,next})});
+    if(r.ok){$('#pwov').classList.remove('on');toast('تم تغيير كلمة المرور')}
+    else if(r.status===401)needLogin();
+    else say(r.status===403?'كلمة المرور الحالية غير صحيحة':'تعذر الحفظ، حاول مرة أخرى')}
+  catch{say('لا يوجد اتصال بالإنترنت')}
+  busy=false;b.disabled=false;status();sync()};
 addEventListener('online',sync);addEventListener('offline',status);setInterval(sync,20000);
 document.addEventListener('visibilitychange',()=>!document.hidden&&sync());
 
