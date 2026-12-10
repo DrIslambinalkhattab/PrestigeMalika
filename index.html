@@ -153,8 +153,8 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit
 .ov.on .rc{animation:feed .7s cubic-bezier(.22,.8,.24,1)}
 @keyframes feed{from{clip-path:inset(-60px -60px 100% -60px);transform:translateY(-14px)}to{clip-path:inset(-60px)}}
 .rc .hd{text-align:center;padding-bottom:18px;border-bottom:2px solid #000}
-.rc .hd .lg{display:block;width:72%;max-width:230px;height:auto;margin:0 auto 6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.rc .hd i{font-size:19px}.rc .hd b{display:block;font-size:24px;font-weight:800;line-height:1.3;margin-top:6px}.rc .hd .num{font-size:12px;letter-spacing:1.5px;color:#444}
+.rc .hd .lg{display:block;width:72%;max-width:230px;height:auto;margin:0 auto -4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rc .hd i{font-size:19px}.rc .hd b{display:block;font-size:24px;font-weight:800;line-height:1.3;margin-top:6px}.rc .hd .num{font-size:12px;letter-spacing:1.5px;color:#444;display:block;line-height:1.2}
 .rc .no{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #000;font-weight:800;font-size:13px}.rc .no .num{font-size:15px;letter-spacing:.4px}
 .rc dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:baseline;padding:13px 0 15px}
 .rc dt{color:#555}.rc dd{margin:0;text-align:left;font-weight:700;overflow-wrap:anywhere}.rc dd.cn{font-size:16px;font-weight:800}
@@ -189,7 +189,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit
 .oc:not(.cu){gap:12px;padding:20px;border:1px solid var(--line)}.oc:not(.cu):hover{transform:none;border-color:#E3D8C0}
 .oh{align-items:center;flex-wrap:wrap}.who{display:flex;align-items:center;gap:12px;min-width:0}
 .av{width:44px;height:44px;flex:none;border-radius:14px;background:var(--gold-s);color:var(--pri);display:grid;place-items:center;font-size:19px;font-weight:800}
-.who h3{line-height:1.35}.who small{display:block;color:var(--mute);font-size:12px}
+.who h3{line-height:1.35}.who small{display:block;text-align:right;color:var(--mute);font-size:12px;margin-top:1px;letter-spacing:.3px}
 .tags{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tags .due,.tags .chip{height:32px;padding:0 13px;font-size:12.5px}
 .oc .its{border:0;padding:0}.oc .of{border-top:1px solid var(--line)}.sb,.of .ib{height:40px}.of .ib{width:40px}
 .oc .its{gap:6px}.its .ic{min-height:28px;gap:7px;padding:2px;padding-inline-start:9px;border-radius:8px;font-size:12.5px}.its .ic em{min-width:28px;height:22px;padding:0 5px;border-radius:6px;font-size:12px}.its .ic em i{font-size:11px}
@@ -202,6 +202,20 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit
 .pwc>*{flex:none}.pwc .dh{margin:0 0 4px;gap:12px}.pwc h2{font-size:17px;font-weight:800;margin-inline-end:auto}.pwc .av{font-size:16px}
 .pwc .in{direction:ltr;text-align:center;letter-spacing:4px}
 .pwc .msg{margin:-4px 0;text-align:center}.pwc .btn{width:100%;height:48px;font-weight:700}.pwc .note{margin:0;text-align:center}
+/* change password · premium */
+.pwc{width:min(380px,92vw);gap:0;padding:26px 24px 22px;border-radius:28px;background:linear-gradient(180deg,#FFFDF9 0,#fff 120px)}
+.pwc .dh{gap:14px;margin:0 0 22px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.pwc .av{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#FBF6EA,#F1E7D0);color:var(--pri);box-shadow:inset 0 0 0 1px #EADFC6,0 6px 14px -8px var(--pri);font-size:17px}
+.pwc h2{display:flex;flex-direction:column;gap:3px;font-size:18px;line-height:1.2}.pwc h2 small{font-size:12px;font-weight:500;color:var(--mute)}
+.pwc .dh .ib{width:36px;height:36px;border-radius:10px}.pwc .dh .ib:hover{color:var(--ink);border-color:#d5d8de;background:var(--bg)}
+.pwc .fld{gap:8px;margin-bottom:16px}.pwc .fld>label{font-size:12.5px;font-weight:600;color:#5B606A}
+.pwc .in{height:52px;border-radius:14px;background:#FAFAFB;font-size:18px;font-weight:600;letter-spacing:7px;box-shadow:inset 0 1px 2px rgba(21,23,28,.03)}
+.pwc .in::placeholder{color:#C3C7CE;letter-spacing:6px}.pwc .in:hover{background:#fff}.pwc .in:focus{background:#fff;border-color:var(--gold);box-shadow:0 0 0 4px var(--gold-s)}
+.pwc .sw{margin:2px 0 6px;padding:12px 14px;border-radius:14px;background:var(--bg);justify-content:space-between;flex-direction:row;color:#5B606A;font-weight:500}
+.pwc .sw s{order:2}.pwc .sw input:checked+s{background:var(--pri)}
+.pwc .msg{min-height:0;margin:0;font-weight:500}.pwc .msg:not(:empty){margin:8px 0 4px;padding:10px 12px;border-radius:12px;background:#FDECEA}
+.pwc .btn{height:52px;margin-top:14px;border-radius:14px;font-size:15px;box-shadow:0 12px 24px -14px var(--pri)}
+.pwc .note{margin-top:16px;display:flex;gap:8px;align-items:center;justify-content:center;line-height:1.6}.pwc .note i{color:var(--gold);font-size:12px}
 @page{size:80mm auto;margin:0}
 @media print{html,body{background:#fff}body>*:not(#rcov),.rca,.rc::after{display:none!important}#rcov,#rcov .rcb,#rcov .rcs{position:static;display:block;height:auto;overflow:visible;padding:0;background:none;backdrop-filter:none;transform:none;transition:none}#rcov .rc{width:80mm;margin:0;box-shadow:none;animation:none;padding:5mm}.rc *{color:#000!important}.rc td{border-color:#000;border-bottom-width:.5px}}
 </style>
@@ -282,14 +296,14 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit
 
 <div class="ov dpo" id="dpov"><div class="dpc" id="dpc"></div></div>
 <div class="ov dpo" id="pwov"><form class="dpc pwc" id="pwf">
-  <div class="dh"><span class="av"><i class="fa-solid fa-key"></i></span><h2>تغيير كلمة المرور</h2><button type="button" class="ib" data-close title="إغلاق"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="dh"><span class="av"><i class="fa-solid fa-key"></i></span><h2>تغيير كلمة المرور<small>اختر 4 – 12 رقمًا</small></h2><button type="button" class="ib" data-close title="إغلاق"><i class="fa-solid fa-xmark"></i></button></div>
   <div class="fld"><label for="p-cur">كلمة المرور الحالية</label><input class="in" id="p-cur" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••" required></div>
   <div class="fld"><label for="p-new">كلمة المرور الجديدة</label><input class="in" id="p-new" type="password" inputmode="numeric" autocomplete="new-password" placeholder="••••" required></div>
   <div class="fld"><label for="p-again">تأكيد كلمة المرور الجديدة</label><input class="in" id="p-again" type="password" inputmode="numeric" autocomplete="new-password" placeholder="••••" required></div>
   <label class="sw"><input type="checkbox" id="p-show"><s></s>إظهار الأرقام</label>
   <div class="msg" id="pwm" role="alert"></div>
   <button class="btn pri" id="pwb"><i class="fa-solid fa-check"></i> حفظ كلمة المرور</button>
-  <div class="note">ستخرج الأجهزة الأخرى وتحتاج للدخول بالكلمة الجديدة.</div>
+  <div class="note"><i class="fa-solid fa-shield-halved"></i>ستخرج الأجهزة الأخرى وتحتاج للدخول بالكلمة الجديدة.</div>
 </form></div>
 
 <div class="toast" id="toast"></div>
@@ -376,7 +390,7 @@ const due=o=>{if(o.delivered)return['تم التسليم'+(o.deliveredAt?' · '+
   return[d===7?'متبقي أسبوع':d===14?'متبقي أسبوعين':`متبقي ${d} ${d<11?'أيام':'يوم'}`,d<=3?'sn':'']};
 const remChip=r=>r?`<span class="chip warn"><i class="fa-solid fa-hourglass-half"></i>متبقي <span class="num">${N(r)}</span> ج.م</span>`:`<span class="chip ok"><i class="fa-solid fa-circle-check"></i>مسدد</span>`;
 function card(o,i=0){const c=calc(o),n=o.items.reduce((a,x)=>a+x.q,0),[dt,dc]=due(o);
-  return`<article class="oc" style="animation-delay:${Math.min(i,8)*40}ms"><div class="oh"><div class="who"><span class="av">${esc([...o.name.trim()][0]||'؟')}</span><div><h3>${esc(o.name)}</h3><small class="num">#${esc(o.no)}</small></div></div>
+  return`<article class="oc" style="animation-delay:${Math.min(i,8)*40}ms"><div class="oh"><div class="who"><span class="av">${esc([...o.name.trim()][0]||'؟')}</span><div><h3>${esc(o.name)}</h3><small class="num">${esc(o.no)}</small></div></div>
   <div class="tags">${dt?`<span class="due ${dc}"><i class="fa-solid ${o.delivered?'fa-circle-check':'fa-clock'}"></i>${dt}</span>`:''}${remChip(c.rem)}</div></div>
   <div class="meta"><span><i class="fa-solid fa-truck-fast"></i>التسليم <span class="num">${fd(o.dlv)}</span></span><span><i class="fa-solid fa-box-open"></i><span class="num">${n}</span> قطعة</span>${o.phone?`<span><i class="fa-solid fa-phone"></i><span class="num">${esc(o.phone)}</span></span>`:''}</div>
   <p class="its">${o.items.map(x=>`<span class="ic">${esc(x.n)}<em><i>×</i>${x.q}</em></span>`).join('')||'بدون أصناف'}</p>
@@ -477,7 +491,7 @@ const LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAF2CAAAAADbhXZmAA
 function receipt(o){
   const c=calc(o),n=o.items.reduce((a,x)=>a+x.q,0),M=v=>`<span class="mn"><b class="num">${N(v)}</b><small>ج.م</small></span>`,D=v=>`<span class="num">${v}</span>`;
   $('#rcp').innerHTML=`<header class="hd"><img class="lg" src="${LOGO}" alt="برستيج الملكة">${D('01097380870')}</header>
-  <div class="no"><span>فاتورة طلب</span>${D('#'+esc(o.no))}</div>
+  <div class="no"><span>كود الفاتورة</span>${D(esc(o.no))}</div>
   <dl><dt>العميل</dt><dd class="cn">${esc(o.name)}</dd>${o.phone?`<dt>الهاتف</dt><dd>${D(esc(o.phone))}</dd>`:''}<dt>تاريخ الاستلام</dt><dd>${D(fd(o.rcv))}</dd><dt>تاريخ التسليم</dt><dd>${D(fd(o.dlv))}</dd></dl>
   <table><thead><tr><th>الصنف</th><th>الكمية</th></tr></thead>
   <tbody>${o.items.map(x=>`<tr><td>${esc(x.n)}</td><td>${D(x.q)}</td></tr>`).join('')||'<tr><td>—</td><td></td></tr>'}</tbody>
