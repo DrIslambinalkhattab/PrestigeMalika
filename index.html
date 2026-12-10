@@ -213,6 +213,13 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit
 .pwc .in::placeholder{color:#C3C7CE;letter-spacing:6px}.pwc .in:hover{background:#fff}.pwc .in:focus{background:#fff;border-color:var(--gold);box-shadow:0 0 0 4px var(--gold-s)}
 .pwc .sw{margin:2px 0 6px;padding:12px 14px;border-radius:14px;background:var(--bg);justify-content:space-between;flex-direction:row;color:#5B606A;font-weight:500}
 .pwc .sw s{order:2}.pwc .sw input:checked+s{background:var(--pri)}
+.pwc .sw.eye{display:block;margin:2px 0 6px;padding:0;background:0}
+.pwc .eb{display:flex;align-items:center;justify-content:center;gap:9px;height:46px;border-radius:14px;border:1px solid var(--line);background:#fff;color:#5B606A;font-size:13.5px;font-weight:600;cursor:pointer;transition:.18s;box-shadow:0 1px 2px rgba(21,23,28,.04)}
+.pwc .eb:hover{border-color:var(--gold);color:var(--pri);background:#FBF8F1}.pwc .eb:active{transform:scale(.985)}
+.pwc .eb i{font-size:14px;color:var(--gold)}.pwc .eb .fa-eye-slash,.pwc .eb .c{display:none}
+.pwc .sw input:checked+.eb{background:var(--gold-s);border-color:#EADFC6;color:var(--pri)}
+.pwc .sw input:checked+.eb .fa-eye,.pwc .sw input:checked+.eb .o{display:none}.pwc .sw input:checked+.eb .fa-eye-slash{display:inline}.pwc .sw input:checked+.eb .c{display:inline}
+.pwc .sw input:focus-visible+.eb{outline:2px solid var(--gold);outline-offset:2px}
 .pwc .msg{min-height:0;margin:0;font-weight:500}.pwc .msg:not(:empty){margin:8px 0 4px;padding:10px 12px;border-radius:12px;background:#FDECEA}
 .pwc .btn{height:52px;margin-top:14px;border-radius:14px;font-size:15px;box-shadow:0 12px 24px -14px var(--pri)}
 .pwc .note{margin-top:16px;display:flex;gap:8px;align-items:center;justify-content:center;line-height:1.6}.pwc .note i{color:var(--gold);font-size:12px}
@@ -300,10 +307,10 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit
   <div class="fld"><label for="p-cur">كلمة المرور الحالية</label><input class="in" id="p-cur" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••" required></div>
   <div class="fld"><label for="p-new">كلمة المرور الجديدة</label><input class="in" id="p-new" type="password" inputmode="numeric" autocomplete="new-password" placeholder="••••" required></div>
   <div class="fld"><label for="p-again">تأكيد كلمة المرور الجديدة</label><input class="in" id="p-again" type="password" inputmode="numeric" autocomplete="new-password" placeholder="••••" required></div>
-  <label class="sw"><input type="checkbox" id="p-show"><s></s>إظهار الأرقام</label>
+  <label class="sw eye"><input type="checkbox" id="p-show"><span class="eb"><i class="fa-solid fa-eye"></i><i class="fa-solid fa-eye-slash"></i><b class="o">إظهار الأرقام</b><b class="c">إخفاء الأرقام</b></span></label>
   <div class="msg" id="pwm" role="alert"></div>
   <button class="btn pri" id="pwb"><i class="fa-solid fa-check"></i> حفظ كلمة المرور</button>
-  <div class="note"><i class="fa-solid fa-shield-halved"></i>ستخرج الأجهزة الأخرى وتحتاج للدخول بالكلمة الجديدة.</div>
+  <div class="note"><i class="fa-solid fa-shield-halved"></i>الأجهزة التانية هتحتاج تدخل تاني بالكلمة الجديدة.</div>
 </form></div>
 
 <div class="toast" id="toast"></div>
