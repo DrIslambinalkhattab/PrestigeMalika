@@ -278,7 +278,7 @@ body:has(.ov.on) .fab{opacity:0;pointer-events:none}
 @media(max-width:640px){.fab{width:56px;padding:0;justify-content:center}.fab span,.fab kbd{display:none}}
 @media(hover:none){kbd{display:none}}
 @page{size:80mm auto;margin:0}
-@media print{html,body{background:#fff}body>*:not(#rcov),.rca,.rc::after{display:none!important}#rcov,#rcov .rcb,#rcov .rcs{position:static;display:block;height:auto;overflow:visible;padding:0;background:none;backdrop-filter:none;transform:none;transition:none}#rcov .rc{width:80mm;margin:0;box-shadow:none;animation:none;padding:5mm}.rc *{color:#000!important}.rc td{border-color:#000;border-bottom-width:.5px}}
+@media print{html,body{background:#fff}body>*:not(#rcov),.rca,.rc::after{display:none!important}#rcov{opacity:1!important}#rcov,#rcov .rcb,#rcov .rcs{position:static;display:block;height:auto;overflow:visible;padding:0;background:none;backdrop-filter:none;transform:none;transition:none}#rcov .rc{width:80mm;margin:0;box-shadow:none;animation:none;padding:5mm}.rc *{color:#000!important}.rc td{border-color:#000;border-bottom-width:.5px}}
 </style>
 </head>
 <body>
@@ -617,8 +617,7 @@ function receipt(o){
   ${c.rem?`<div class="rw due-r"><span>المتبقي</span>${M(c.rem)}</div>`:`<div class="rw due-r ok"><i class="fa-solid fa-circle-check"></i><span>خالص</span></div>`}</div></div>
   ${+o.gift?`<div class="rw gf"><div><span>مبلغ نقدي داخل الهدية</span><em>خارج حساب العميل</em></div>${M(o.gift)}</div>`:''}
   <div class="ft">شكراً لثقتكم بنا</div>`;
-  open_($('#rcov'));$('.rcs').scrollTop=0;
-  const im=$('#rcp .lg'),go=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>print()));
+    const im=$('#rcp .lg'),go=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>print()));
   im&&im.decode?im.decode().then(go,go):go()}
 $('.rcs').addEventListener('mousedown',e=>e.target===e.currentTarget&&shut());
 const pg=document.head.appendChild(document.createElement('style'));
