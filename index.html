@@ -278,7 +278,7 @@ body:has(.ov.on) .fab{opacity:0;pointer-events:none}
 @media(max-width:640px){.fab{width:56px;padding:0;justify-content:center}.fab span,.fab kbd{display:none}}
 @media(hover:none){kbd{display:none}}
 @page{size:80mm auto;margin:0}
-@media print{html,body{background:#fff}body>*:not(#rcov),.rca,.rc::after{display:none!important}#rcov{opacity:1!important}#rcov,#rcov .rcb,#rcov .rcs{position:static;display:block;height:auto;overflow:visible;padding:0;background:none;backdrop-filter:none;transform:none;transition:none}#rcov .rc{width:80mm;margin:0;box-shadow:none;animation:none;padding:5mm}.rc *{color:#000!important}.rc td{border-color:#000;border-bottom-width:.5px}}
+@media print{html,body{background:#fff}body>*:not(#rcov),.rca,.rc::after{display:none!important}#rcov{opacity:1!important}#rcov,#rcov .rcb,#rcov .rcs{position:static;display:block;height:auto;overflow:visible;padding:0;background:none;backdrop-filter:none;transform:none;transition:none}html,body{width:72mm;margin:0!important;padding:0!important}#rcov .rc{width:72mm;max-width:72mm;margin:0;box-shadow:none;animation:none;padding:3mm 3.5mm 4mm;box-sizing:border-box;break-inside:avoid}.rc *{color:#000!important}.rc td{border-color:#000;border-bottom-width:.5px}}
 </style>
 </head>
 <body>
@@ -382,6 +382,7 @@ body:has(.ov.on) .fab{opacity:0;pointer-events:none}
 <button class="fab" id="fab" title="طلب جديد (N)" aria-label="طلب جديد"><i class="fa-solid fa-plus"></i><span>طلب جديد</span><kbd>N</kbd></button>
 <div class="toast" id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/qz-tray@2.2.4/qz-tray.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const K={o:'pq_orders_v1',d:'pq_dirty_v1',s:'pq_since_v1',a:'pq_auto_v1'};
@@ -618,10 +619,28 @@ function receipt(o){
   ${+o.gift?`<div class="rw gf"><div><span>مبلغ نقدي داخل الهدية</span><em>خارج حساب العميل</em></div>${M(o.gift)}</div>`:''}
   <div class="ft">شكراً لثقتكم بنا</div>`;
     const im=$('#rcp .lg'),go=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>print()));
-  im&&im.decode?im.decode().then(go,go):go()}
+  const fb=()=>im&&im.decode?im.decode().then(go,go):go();
+  if(!USE_QZ||!window.qz)return fb();
+  qzPrint().then(()=>toast('تم إرسال الريسيت للطابعة'),()=>{toast('تعذر الاتصال بـ QZ Tray — طباعة عادية');fb()})}
+
+/* ---------- direct thermal print via QZ Tray (falls back to browser print) ---------- */
+const USE_QZ=true,PRINTER='POS-80C';
+let qzConn=null;
+const qzConnect=()=>qz.websocket.isActive()?Promise.resolve():(qzConn=qzConn||qz.websocket.connect({retries:0,delay:0}).finally(()=>{qzConn=null}));
+async function qzPrint(){
+  const r=$('#rcp');r.style.width='72mm';r.style.boxSizing='border-box';
+  const hmm=Math.ceil(r.offsetHeight*.2646)+6;
+  let css='';for(const sh of document.styleSheets){let rl;try{rl=sh.cssRules}catch{continue}
+    for(const x of rl)if(x.type===5||(x.type===1&&/(\.rc|\.num|\.fa|:root|^html|^body|^\*)/.test(x.selectorText)))css+=x.cssText}
+  const links=[...document.querySelectorAll('link[rel=stylesheet]')].map(l=>`<link rel="stylesheet" href="${l.href}">`).join('');
+  const html=`<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">${links}<style>${css}html,body{margin:0;padding:0;background:#fff;width:72mm}.rc{width:72mm!important;margin:0!important;box-shadow:none!important;animation:none!important;padding:3mm 3.5mm 4mm!important;box-sizing:border-box}.rc::after{display:none!important}.rc *{color:#000!important}.rc td{border-color:#000}</style></head><body><div class="rc">${r.innerHTML}</div></body></html>`;
+  await qzConnect();
+  const pn=await qz.printers.find(PRINTER).catch(()=>qz.printers.find('80C'));
+  const cfg=qz.configs.create(pn,{units:'mm',size:{width:72,height:hmm},margins:0,scaleContent:true,colorType:'blackwhite'});
+  await qz.print(cfg,[{type:'pixel',format:'html',flavor:'plain',data:html}])}
 $('.rcs').addEventListener('mousedown',e=>e.target===e.currentTarget&&shut());
 const pg=document.head.appendChild(document.createElement('style'));
-addEventListener('beforeprint',()=>{const h=$('#rcp').offsetHeight;if(h)pg.textContent=`@page{size:80mm ${Math.ceil(h*.2646)+4}mm;margin:0}`});
+addEventListener('beforeprint',()=>{const r=$('#rcp');r.style.width='72mm';r.style.boxSizing='border-box';const h=r.offsetHeight;if(h)pg.textContent=`@page{size:72mm ${Math.ceil(h*.2646)+8}mm;margin:0}`});
 $('#doprint').onclick=()=>print();
 addEventListener('afterprint',()=>$('#rcov').classList.remove('on'));
 
