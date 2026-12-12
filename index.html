@@ -15,6 +15,7 @@
 :root{--bg:#F5F6F8;--card:#fff;--ink:#15171C;--mute:#868B95;--line:#E9EBEF;--gold:#A98A52;--gold-s:#F6F0E4;--ok:#2E7D5B;--ok-s:#E8F4EE;--warn:#B3541E;--warn-s:#FBEEE6;--sh:0 1px 2px rgba(21,23,28,.04),0 10px 30px -12px rgba(21,23,28,.10);--sh2:0 24px 60px -20px rgba(21,23,28,.28)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{color-scheme:light}
+html,.sh-b{scrollbar-width:none}html::-webkit-scrollbar,.sh-b::-webkit-scrollbar{display:none}
 body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}
 .hidden{display:none!important}
@@ -271,12 +272,6 @@ textarea,select{font:inherit;color:inherit}
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{height:30px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:500;color:var(--mute);cursor:pointer;transition:.18s}
 .chips button:hover{border-color:var(--gold);color:var(--gold)}.chips button.on{background:var(--gold-s);border-color:#EADFC6;color:var(--pri);font-weight:700}
 .sec>.btn{height:46px;font-weight:700}.sec>.btn:hover{border-color:var(--gold);color:var(--pri);background:#FBF8F1}
-kbd{font:700 11px/1 'Tajawal',sans-serif;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:6px;background:rgba(255,255,255,.2);box-shadow:inset 0 -1px 0 rgba(0,0,0,.18);margin-inline-start:2px}
-.fab{position:fixed;z-index:25;inset-inline-end:20px;bottom:calc(22px + env(safe-area-inset-bottom));height:54px;padding:0 20px;border-radius:99px;border:0;background:linear-gradient(180deg,#A38245,#8C6E3A);color:#fff;font-weight:800;display:flex;gap:10px;align-items:center;cursor:pointer;box-shadow:0 18px 34px -14px #7F6333,inset 0 1px 0 rgba(255,255,255,.22);transform:translateY(24px) scale(.9);opacity:0;pointer-events:none;transition:.3s cubic-bezier(.2,.8,.2,1)}
-.fab.on{transform:none;opacity:1;pointer-events:auto}.fab.on:hover{transform:translateY(-2px)}.fab.on:active{transform:scale(.97)}
-body:has(.ov.on) .fab{opacity:0;pointer-events:none}
-@media(max-width:640px){.fab{width:56px;padding:0;justify-content:center}.fab span,.fab kbd{display:none}}
-@media(hover:none){kbd{display:none}}
 .dr{display:flex;align-items:center;gap:12px;flex:none;padding:10px 10px 10px 12px;padding-inline-start:14px;border-radius:14px;background:var(--gold-s);border:1px solid #EADFC6;font-size:13px;line-height:1.5;animation:rise .35s backwards}
 .dr>i{color:var(--gold);font-size:16px}.dr span{flex:1;color:var(--mute)}.dr b{display:block;color:var(--ink);font-size:14px}.dr .sb{flex:none}
 .sheet.nudge{animation:nudge .42s cubic-bezier(.2,.8,.2,1)}.sheet.nudge .sh-h [data-close]{border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 4px var(--gold-s)}
@@ -305,7 +300,7 @@ body:has(.ov.on) .fab{opacity:0;pointer-events:none}
     <button class="ib" id="out" title="تسجيل الخروج"><i class="fa-solid fa-right-from-bracket"></i></button>
   </div></header>
   <main class="wrap">
-    <div class="head"><div class="nav" id="nav"><button data-v="o" class="on"><i class="fa-solid fa-clipboard-list"></i>الطلبات</button><button data-v="c"><i class="fa-solid fa-address-book"></i>عملائي</button></div><button class="btn pri nb" id="new" title="طلب جديد (N)"><i class="fa-solid fa-plus"></i> طلب جديد <kbd>N</kbd></button></div>
+    <div class="head"><div class="nav" id="nav"><button data-v="o" class="on"><i class="fa-solid fa-clipboard-list"></i>الطلبات</button><button data-v="c"><i class="fa-solid fa-address-book"></i>عملائي</button></div><button class="btn pri nb" id="new" title="طلب جديد (N)"><i class="fa-solid fa-plus"></i> طلب جديد</button></div>
     <section class="stats">
       <div class="st"><span><i class="fa-solid fa-sack-dollar"></i>إجمالي المتبقي عند العملاء</span><b id="s1">0</b></div>
       <div class="st"><span><i class="fa-solid fa-box-open"></i>طلبات غير مسددة</span><b id="s2">0</b></div>
@@ -384,7 +379,6 @@ body:has(.ov.on) .fab{opacity:0;pointer-events:none}
   <div class="note"><i class="fa-solid fa-shield-halved"></i>الأجهزة التانية هتحتاج تدخل تاني بالكلمة الجديدة.</div>
 </form></div>
 
-<button class="fab" id="fab" title="طلب جديد (N)" aria-label="طلب جديد"><i class="fa-solid fa-plus"></i><span>طلب جديد</span><kbd>N</kbd></button>
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/qz-tray@2.2.4/qz-tray.js"></script>
@@ -717,13 +711,11 @@ $('#dpov').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 document.addEventListener('click',e=>{const el=e.target.closest('.dt');if(el)dpOpen(el)});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('dt')){e.preventDefault();dpOpen(e.target)}});
 
-/* ---------- quick add: N / Alt+N + floating button ---------- */
+/* ---------- quick add: N / Alt+N ---------- */
 addEventListener('keydown',e=>{
   if(e.code!=='KeyN'||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||!authOk||$('#drawer').classList.contains('on'))return;
   if(!e.altKey&&(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||$('.ov.on')))return;
   e.preventDefault();if(e.altKey)shut();edit()});
-$('#fab').onclick=()=>edit();
-new IntersectionObserver(([en])=>$('#fab').classList.toggle('on',!en.isIntersecting&&authOk)).observe($('#new'));
 
 boot();
 </script>
